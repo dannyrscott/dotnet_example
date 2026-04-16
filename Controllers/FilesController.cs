@@ -9,7 +9,7 @@ namespace TestProject.Controllers {
         private const string FolderEnvVar = "FILES_FOLDER_PATH";
 
         [HttpGet]
-        public IActionResult Get() {
+        public IActionResult Get([FromQuery] string? search = null) {
             var path = Environment.GetEnvironmentVariable(FolderEnvVar);
 
             if (string.IsNullOrWhiteSpace(path)) {
@@ -26,7 +26,8 @@ namespace TestProject.Controllers {
             }
 
             try {
-                var items = Directory.EnumerateFileSystemEntries(path)
+                var normalizedSearch = string.IsNullOrWhiteSpace(search) ? null : search.Trim();
+                var itemsQuery = Directory.EnumerateFileSystemEntries(path)
                     .Select(entryPath => {
                         var isDirectory = Directory.Exists(entryPath);
                         return new {
@@ -35,13 +36,22 @@ namespace TestProject.Controllers {
                         type = isDirectory ? "folder" : "file",
                         size = isDirectory ? (long?)null : new FileInfo(entryPath).Length
                     };
-                    })
+                    });
+
+                if (!string.IsNullOrWhiteSpace(normalizedSearch)) {
+                    itemsQuery = itemsQuery.Where(item =>
+                        item.name.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase) ||
+                        item.fullPath.Contains(normalizedSearch, StringComparison.OrdinalIgnoreCase));
+                }
+
+                var items = itemsQuery
                     .OrderBy(x => x.type)
                     .ThenBy(x => x.name)
                     .ToList();
 
                 return Ok(new {
                     path,
+                    search = normalizedSearch,
                     count = items.Count,
                     items
                 });
