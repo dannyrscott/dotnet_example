@@ -1,10 +1,49 @@
-﻿<!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <title></title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>File Browser</title>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-    Hello World!
+
+  <header>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </svg>
+    <h1>File Browser</h1>
+    <span id="env-path"></span>
+  </header>
+
+  <main>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="search" id="search-input" placeholder="Search files…" aria-label="Search files" />
+      </div>
+      <button class="btn btn-ghost" id="refresh-btn" title="Refresh" aria-label="Refresh">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        Refresh
+      </button>
+      <button class="btn btn-ghost" id="upload-btn" title="Upload file" aria-label="Upload file">
+        Upload
+      </button>
+      <button class="btn btn-ghost" id="new-folder-btn" title="Create folder" aria-label="Create folder">
+        New Folder
+      </button>
+      <input type="file" id="upload-input" class="hidden-file-input" />
+    </div>
+
+    <div class="status-bar" id="status-bar"></div>
+    <div id="content"></div>
+  </main>
+
+  <script src="/app.js"></script>
 </body>
 </html>
